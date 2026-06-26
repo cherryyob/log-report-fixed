@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py .F..                                            [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_report_total_requests __________________________
+
+    def test_report_total_requests():
+        """The total_requests value is a positive integer."""
+        data = json.loads(Path("/app/report.json").read_text())
+        assert isinstance(data["total_requests"], int), "total_requests must be int"
+>       assert data["total_requests"] > 0, "total_requests must be > 0"
+E       AssertionError: total_requests must be > 0
+E       assert 0 > 0
+
+/tests/test_outputs.py:15: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_has_correct_fields
+PASSED ../tests/test_outputs.py::test_report_unique_ips
+PASSED ../tests/test_outputs.py::test_report_top_page
+FAILED ../tests/test_outputs.py::test_report_total_requests - AssertionError:...
+========================= 1 failed, 3 passed in 0.05s ==========================

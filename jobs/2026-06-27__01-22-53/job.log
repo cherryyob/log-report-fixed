@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__log-report: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\cherr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\cherr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 721, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\cherr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 706, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\cherr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 56, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\cherr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 419, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__9aywnqd --project-directory C:\Users\cherr\dynamo-task\log-report\environment -f C:\Users\cherr\AppData\Local\Temp\tmpdt6g3zom\log-report__9AyWnqd-docker-compose-resources.json -f C:\Users\cherr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\cherr\AppData\Local\Temp\tmph977v9bc\docker-compose-mounts.json -f C:\Users\cherr\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-no-network.yaml cp main:/app/report.json jobs\2026-06-27__01-22-53\log-report__9AyWnqd\artifacts\app\report.json. Return code: 1. Stdout:  log-report__9aywnqd-main-1 Copying log-report__9aywnqd-main-1:/app/report.json to jobs\2026-06-27__01-22-53\log-report__9AyWnqd\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container edb7077affc01f04334004c1f25659d4da9f0b207245323ae57d525891a2c72b
+. Stderr: None. 
